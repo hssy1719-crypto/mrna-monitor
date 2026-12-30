@@ -1,0 +1,60 @@
+name: MRNA 5-Min Monitor
+
+on:
+  schedule:
+    # 매 5분마다 24시간 실행 (프리마켓·정규장·애프터마켓·매일 18시 KST 브리핑 포함)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 모드 (normal: 일반 감시, test: ntfy 테스트, briefing: 일일 브리핑 즉시 발송)"
+        required: false
+        default: "normal"
+        type: choice
+        options:
+          - normal
+          - test
+          - briefing
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mrna-monitor-run
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run MRNA Monitor
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          MODE="${{ github.event.inputs.mode || 'normal' }}"
+          if [ "$MODE" = "test" ]; then
+            python3 mrna_monitor.py --test-ntfy
+          elif [ "$MODE" = "briefing" ]; then
+            python3 mrna_monitor.py --briefing-now
+          else
+            python3 mrna_monitor.py --once
+          fi
+
+      - name: Save monitor state
+        run: |
+          if [ -f state.json ]; then
+            git config user.name "mrna-monitor-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add state.json
+            git diff --staged --quiet || (git commit -m "chore: update monitor state [skip ci]" && git push)
+          fi

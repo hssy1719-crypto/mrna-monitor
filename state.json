@@ -58,7 +58,22 @@
     "441a67f7d70296da",
     "b5f842ff27fe9ff3",
     "10a1e4c481623fce",
-    "4ae32fbeacba2796"
+    "4ae32fbeacba2796",
+    "ddc69162e63d9a7a",
+    "e98c325ef7224505",
+    "2c419396bd3f8ec2",
+    "cc404a4984a68eac",
+    "1eea6c9c14ab3b23",
+    "6d87172388b33753",
+    "44eff40cca4e5b64",
+    "0faf9e8fb08c723b",
+    "205ab612c1c042f2",
+    "526524197ab288bc",
+    "e29c8054f051428a",
+    "dbd6ad09a865ab0b",
+    "5a0a00f123992912",
+    "2fc92c95835b0ba7",
+    "768e01e1bb6b6b7c"
   ],
   "last_surge_alert_ts": 0,
   "last_surge_pct": 0.0,
@@ -68,8 +83,8 @@
   "initialized": true,
   "price_history": [
     [
-      1798644977,
-      257.52
+      1798666798,
+      259.26
     ]
   ]
 }

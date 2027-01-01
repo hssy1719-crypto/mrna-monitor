@@ -115,7 +115,15 @@
     "9ccda926c7dee67e",
     "281845bb7c0c09bd",
     "ae0bd6842013c65c",
-    "8eda18a8c1a5d9d7"
+    "8eda18a8c1a5d9d7",
+    "adae7989f1ac4f9a",
+    "4a251538c4254431",
+    "60ab245375f96ea6",
+    "302a5e1f6d939583",
+    "5e729c4a47b9ade5",
+    "a259bc7e131ab18b",
+    "1998137283f86fb4",
+    "25a8d119eee21098"
   ],
   "last_surge_alert_ts": 0,
   "last_surge_pct": 0.0,
@@ -125,7 +133,7 @@
   "initialized": true,
   "price_history": [
     [
-      1798801891,
+      1798829498,
       254.71
     ]
   ]

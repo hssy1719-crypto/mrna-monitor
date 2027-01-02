@@ -123,7 +123,12 @@
     "5e729c4a47b9ade5",
     "a259bc7e131ab18b",
     "1998137283f86fb4",
-    "25a8d119eee21098"
+    "25a8d119eee21098",
+    "97e409f0e5a0fd4a",
+    "79954f228eceb0ce",
+    "3bf88a9e3599d7ef",
+    "48bcc685c06543e7",
+    "61455bb0d06eabda"
   ],
   "last_surge_alert_ts": 0,
   "last_surge_pct": 0.0,
@@ -133,7 +138,7 @@
   "initialized": true,
   "price_history": [
     [
-      1798829498,
+      1798849106,
       254.71
     ]
   ]
